@@ -1,0 +1,43 @@
+{
+  "rules": {
+    "users": {
+      "$uid": {
+        ".read": true,
+        ".write": true,
+        "profile": {
+          ".read": true,
+          ".write": true
+        },
+        "openaiKey": {
+          ".read": true,
+          ".write": true
+        },
+        "transactions": {
+          ".read": true,
+          ".write": true,
+          "$txnId": {
+            ".validate": "newData.hasChildren(['type','amount','date'])"
+          }
+        },
+        "goals": { ".read": true, ".write": true },
+        "budgets": { ".read": true, ".write": true },
+        "reminders": { ".read": true, ".write": true },
+        "shops": { ".read": true, ".write": true },
+        "products": { ".read": true, ".write": true },
+        "ventes": { ".read": true, ".write": true },
+        "tontines": { ".read": true, ".write": true },
+        "chatHistory": {
+          ".read": true,
+          ".write": true,
+          "$msgId": {
+            ".validate": "newData.hasChildren(['role','content','createdAt'])"
+          }
+        },
+        "syncMeta": {
+          ".read": true,
+          ".write": true
+        }
+      }
+    }
+  }
+}

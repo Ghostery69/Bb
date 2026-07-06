@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=5,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Boutique — Kashham</title>
+<link rel="stylesheet" href="icons.css">
+<link rel="stylesheet" href="boutique.css">
+</head>
+<body>
+
+<div id="b-toasts"></div>
+
+<!-- HEADER -->
+<div class="b-header">
+  <a href="index.html" class="b-back"><i class="fas fa-arrow-left"></i></a>
+  <div style="flex:1;min-width:0;">
+    <div class="b-shop-name" id="b-shop-name">Boutique</div>
+    <div class="b-shop-sub" id="b-shop-sub">Gestion de stock</div>
+  </div>
+  <div class="b-sync" id="b-sync-ico" title="Statut sync"><i class="fas fa-cloud"></i></div>
+</div>
+
+<!-- TABS -->
+<div class="b-tabs">
+  <button class="b-tab active" onclick="switchTab('caisse')" data-tab="caisse">
+    <span class="b-tab-icon"><i class="fas fa-cart-shopping"></i></span>Caisse
+  </button>
+  <button class="b-tab" onclick="switchTab('stock')" data-tab="stock">
+    <span class="b-tab-icon"><i class="fas fa-box"></i></span>Stock
+  </button>
+  <button class="b-tab" onclick="switchTab('perfs')" data-tab="perfs">
+    <span class="b-tab-icon"><i class="fas fa-chart-line"></i></span>Performances
+  </button>
+  <button class="b-tab" onclick="switchTab('produits')" data-tab="produits">
+    <span class="b-tab-icon"><i class="fas fa-gear"></i></span>Produits
+  </button>
+</div>
+
+<!-- MAIN -->
+<div class="b-main">
+
+  <!-- ── CAISSE ─────────────────────────────── -->
+  <div class="b-section active" id="tab-caisse">
+    <!-- Stats du jour -->
+    <div class="b-stats" id="c-stats"></div>
+    <!-- Recherche -->
+    <div class="b-search">
+      <i class="fas fa-magnifying-glass b-search-icon"></i>
+      <input class="b-search-inp" id="c-search" placeholder="Rechercher un produit…" oninput="renderCaisse()">
+      <button class="b-search-clear" onclick="el('c-search').value='';renderCaisse()"><i class="fas fa-xmark"></i></button>
+    </div>
+    <!-- Grille produits -->
+    <div class="b-prod-grid" id="c-prod-grid"></div>
+    <!-- Panier -->
+    <div class="b-cart" id="b-cart">
+      <div class="b-cart-title">
+        <span><i class="fas fa-receipt"></i> Panier</span>
+        <button onclick="clearCart()" style="background:none;border:none;color:var(--text3);font-size:11px;">Vider</button>
+      </div>
+      <div class="b-cart-items" id="cart-items">
+        <div class="b-cart-empty">Touchez un produit pour l'ajouter</div>
+      </div>
+      <div class="b-cart-total">
+        <span class="b-cart-total-lbl">Total</span>
+        <span class="b-cart-total-val" id="cart-total">0 FCFA</span>
+      </div>
+      <button class="b-encaisser" id="btn-encaisser" onclick="openEncaisser()" disabled>
+        <i class="fas fa-check"></i> Encaisser
+      </button>
+    </div>
+  </div>
+
+  <!-- ── STOCK ──────────────────────────────── -->
+  <div class="b-section" id="tab-stock">
+    <div class="b-section-title">
+      <span>Gestion du stock</span>
+      <button class="b-btn b-btn-g" style="padding:6px 12px;font-size:11px;min-height:36px;" onclick="openInventaire()">
+        <i class="fas fa-clipboard-list"></i> Inventaire
+      </button>
+    </div>
+    <div class="b-filters">
+      <button class="b-chip active" onclick="setStockFilter('all',this)">Tous</button>
+      <button class="b-chip gold" onclick="setStockFilter('low',this)">Stock bas</button>
+      <button class="b-chip red" onclick="setStockFilter('empty',this)">Rupture</button>
+    </div>
+    <div id="stock-list"></div>
+  </div>
+
+  <!-- ── PERFORMANCES ───────────────────────── -->
+  <div class="b-section" id="tab-perfs">
+    <div class="b-stats mb12" id="p-stats"></div>
+    <div class="b-card mb12">
+      <div class="b-section-title" style="margin-bottom:12px;">Ventes — 30 derniers jours</div>
+      <canvas id="perf-chart" height="140" class="b-chart"></canvas>
+    </div>
+    <div class="b-card mb12">
+      <div class="b-section-title" style="margin-bottom:10px;">Top produits</div>
+      <div id="top-produits"></div>
+    </div>
+    <div class="b-card">
+      <div class="b-section-title" style="margin-bottom:10px;">Récapitulatif financier</div>
+      <div id="recap-financier"></div>
+    </div>
+  </div>
+
+  <!-- ── PRODUITS ───────────────────────────── -->
+  <div class="b-section" id="tab-produits">
+    <div class="b-section-title">
+      <span>Catalogue produits</span>
+      <button class="b-btn b-btn-p" style="padding:7px 14px;font-size:11px;min-height:36px;width:auto;" onclick="openAddProduct()">
+        <i class="fas fa-plus"></i> Ajouter
+      </button>
+    </div>
+    <div id="produits-list"></div>
+  </div>
+
+</div><!-- /b-main -->
+
+<!-- FAB (visible seulement sur stock/produits) -->
+<div class="b-fab" id="b-fab" style="display:none;">
+  <button class="b-fab-btn" onclick="openAddProduct()"><i class="fas fa-plus"></i></button>
+</div>
+
+<!-- ── MODALS ─────────────────────────────────────────────── -->
+
+<!-- Encaisser -->
+<div class="b-modal-ov" id="modal-encaisser">
+  <div class="b-modal">
+    <div class="b-mhead">
+      <span class="b-mtitle">Encaisser la vente</span>
+      <button class="b-mclose" onclick="closeModal('modal-encaisser')"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div style="text-align:center;margin-bottom:14px;">
+      <div style="font-size:11px;color:var(--text3);margin-bottom:4px;">Total à encaisser</div>
+      <div style="font-size:32px;font-weight:900;color:#00e5a0;" id="enc-total">0 FCFA</div>
+    </div>
+    <div class="b-fg">
+      <label class="b-flbl">Mode de paiement</label>
+      <div class="b-pay-opts">
+        <div class="b-pay-opt sel" onclick="selPay(this,'Espèces')">💵 Espèces</div>
+        <div class="b-pay-opt" onclick="selPay(this,'Orange Money')">📱 Orange Money</div>
+        <div class="b-pay-opt" onclick="selPay(this,'Moov Money')">📱 Moov Money</div>
+        <div class="b-pay-opt" onclick="selPay(this,'Virement')">🏦 Virement</div>
+      </div>
+    </div>
+    <div class="b-fg">
+      <label class="b-flbl">Client (optionnel)</label>
+      <input class="b-fi" id="enc-client" placeholder="Nom du client…">
+    </div>
+    <div class="b-fg">
+      <label class="b-flbl">Note (optionnel)</label>
+      <input class="b-fi" id="enc-note" placeholder="Ex: livraison, rabais…">
+    </div>
+    <button class="b-btn b-btn-p" onclick="confirmerVente()">
+      <i class="fas fa-check"></i> Confirmer la vente
+    </button>
+  </div>
+</div>
+
+<!-- Réappro stock -->
+<div class="b-modal-ov" id="modal-reappro">
+  <div class="b-modal">
+    <div class="b-mhead">
+      <span class="b-mtitle" id="reappro-title">Réapprovisionner</span>
+      <button class="b-mclose" onclick="closeModal('modal-reappro')"><i class="fas fa-xmark"></i></button>
+    </div>
+    <input type="hidden" id="reappro-prod-id">
+    <div class="b-fg">
+      <label class="b-flbl">Opération</label>
+      <select class="b-fs" id="reappro-op">
+        <option value="add">Ajouter au stock</option>
+        <option value="set">Définir le stock</option>
+        <option value="remove">Retirer du stock</option>
+      </select>
+    </div>
+    <div class="b-fg">
+      <label class="b-flbl">Quantité</label>
+      <input class="b-fi" id="reappro-qty" type="number" inputmode="numeric" placeholder="0" min="0">
+    </div>
+    <div class="b-mfoot">
+      <button class="b-btn b-btn-g" onclick="closeModal('modal-reappro')">Annuler</button>
+      <button class="b-btn b-btn-p" onclick="confirmerReappro()"><i class="fas fa-check"></i> Mettre à jour</button>
+    </div>
+  </div>
+</div>
+
+<!-- Ajouter/Modifier produit -->
+<div class="b-modal-ov" id="modal-produit">
+  <div class="b-modal">
+    <div class="b-mhead">
+      <span class="b-mtitle" id="prod-modal-title">Nouveau produit</span>
+      <button class="b-mclose" onclick="closeModal('modal-produit')"><i class="fas fa-xmark"></i></button>
+    </div>
+    <input type="hidden" id="prod-edit-id">
+    <div class="b-fg">
+      <label class="b-flbl">Nom du produit</label>
+      <input class="b-fi" id="p-name" placeholder="Nom…">
+    </div>
+    <div class="b-frow">
+      <div class="b-fg">
+        <label class="b-flbl">Prix de vente (FCFA)</label>
+        <input class="b-fi" id="p-price" type="number" inputmode="decimal" placeholder="0">
+      </div>
+      <div class="b-fg">
+        <label class="b-flbl">Coût d'achat (FCFA)</label>
+        <input class="b-fi" id="p-cost" type="number" inputmode="decimal" placeholder="0">
+      </div>
+    </div>
+    <div class="b-frow">
+      <div class="b-fg">
+        <label class="b-flbl">Stock initial</label>
+        <input class="b-fi" id="p-stock" type="number" inputmode="numeric" placeholder="0">
+      </div>
+      <div class="b-fg">
+        <label class="b-flbl">Seuil alerte</label>
+        <input class="b-fi" id="p-threshold" type="number" inputmode="numeric" placeholder="5">
+      </div>
+    </div>
+    <div class="b-fg">
+      <label class="b-flbl">Image (optionnel)</label>
+      <div class="b-upload" id="p-img-prev" onclick="document.getElementById('p-img-inp').click()">
+        <i class="fas fa-image"></i> <span>Toucher pour ajouter une image</span>
+      </div>
+      <input type="file" id="p-img-inp" accept="image/*" style="display:none;" onchange="uploadProdImg(this)">
+    </div>
+    <div class="b-mfoot">
+      <button class="b-btn b-btn-g" onclick="closeModal('modal-produit')">Annuler</button>
+      <button class="b-btn b-btn-p" onclick="sauvegarderProduit()"><i class="fas fa-floppy-disk"></i> <span id="prod-btn-lbl">Ajouter</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- Inventaire -->
+<div class="b-modal-ov" id="modal-inventaire">
+  <div class="b-modal">
+    <div class="b-mhead">
+      <span class="b-mtitle">Inventaire complet</span>
+      <button class="b-mclose" onclick="closeModal('modal-inventaire')"><i class="fas fa-xmark"></i></button>
+    </div>
+    <p style="font-size:11px;color:var(--text3);margin-bottom:12px;">Corrigez les stocks réels pour chaque produit.</p>
+    <div id="inventaire-list"></div>
+    <button class="b-btn b-btn-p mt12" onclick="sauvegarderInventaire()">
+      <i class="fas fa-floppy-disk"></i> Sauvegarder l'inventaire
+    </button>
+  </div>
+</div>
+
+<!-- Confirm delete -->
+<div class="b-modal-ov" id="modal-confirm">
+  <div class="b-modal">
+    <div class="b-mhead">
+      <span class="b-mtitle">Confirmation</span>
+      <button class="b-mclose" onclick="closeModal('modal-confirm')"><i class="fas fa-xmark"></i></button>
+    </div>
+    <p class="f12" style="color:var(--text2);margin-bottom:16px;" id="confirm-txt">Êtes-vous sûr ?</p>
+    <div class="b-mfoot">
+      <button class="b-btn b-btn-g" onclick="closeModal('modal-confirm')">Annuler</button>
+      <button class="b-btn b-btn-d" id="confirm-btn">Confirmer</button>
+    </div>
+  </div>
+</div>
+
+<script src="boutique.js"></script>
+</body>
+</html>

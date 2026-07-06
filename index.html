@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=5,viewport-fit=cover">
+<meta name="theme-color" content="#080c14" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#eef1f8" media="(prefers-color-scheme: light)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kashham">
+<meta name="description" content="Gestion financière personnelle — Burkina Faso">
+<title>Kashham — Gestion financière</title>
+<link rel="stylesheet" href="icons.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="dark">
+
+<!-- LOADING -->
+<div id="loading">
+  <div class="load-logo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZzEiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMDBiODdkIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzAwZTVhMCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyMiIgZmlsbD0idXJsKCNnMSkiLz4KICA8Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSIzMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJyZ2JhKDAsMjYsMTUsMC4yNSkiIHN0cm9rZS13aWR0aD0iMiIvPgogIDx0ZXh0IHg9IjUwIiB5PSI2NCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI0NCIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0iIzAwMWEwZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+SzwvdGV4dD4KPC9zdmc+Cg==" alt="Kashham" style="width:100%;height:100%;object-fit:cover;border-radius:24px;"></div>
+  <div class="load-bar-wrap"><div class="load-bar" id="load-bar"></div></div>
+  <div class="load-txt" id="load-txt">Initialisation…</div>
+</div>
+
+<!-- AUTH -->
+<div id="auth" style="display:none;">
+  <div class="auth-bg">
+    <div class="auth-grid"></div>
+    <div class="auth-blob b1"></div>
+    <div class="auth-blob b2"></div>
+    <div class="auth-blob b3"></div>
+  </div>
+  <div class="auth-card">
+    <div class="auth-logo-wrap">
+      <div class="auth-logo-ring"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZzEiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMDBiODdkIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzAwZTVhMCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyMiIgZmlsbD0idXJsKCNnMSkiLz4KICA8Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSIzMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJyZ2JhKDAsMjYsMTUsMC4yNSkiIHN0cm9rZS13aWR0aD0iMiIvPgogIDx0ZXh0IHg9IjUwIiB5PSI2NCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI0NCIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0iIzAwMWEwZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+SzwvdGV4dD4KPC9zdmc+Cg==" alt="Kashham" style="width:100%;height:100%;object-fit:cover;border-radius:26px;"></div>
+      <div class="auth-brand">Kash<em>ham</em></div>
+      <div class="auth-tagline">Finances · Burkina Faso</div>
+    </div>
+    <div class="auth-box">
+
+      <!-- STEP 1: PHONE -->
+      <div class="step active" id="step-phone">
+        <div class="step-title">Bienvenue 👋</div>
+        <div class="step-sub">Entrez votre numéro de téléphone pour commencer ou retrouver votre compte.</div>
+        <div class="phone-wrap">
+          <button class="flag-btn" id="flag-btn" onclick="toggleCountryDD()">
+            <span id="sel-flag">🇧🇫</span><span id="sel-code">+226</span><i class="fas fa-chevron-down" style="font-size:9px;"></i>
+          </button>
+          <input class="phone-input" id="phone-number" type="tel" inputmode="numeric" placeholder="70 12 34 56" maxlength="12">
+          <div class="country-dd" id="country-dd" style="display:none;">
+            <input class="country-search" id="country-search" placeholder="Rechercher un pays…" oninput="filterCountries()">
+            <div id="country-list"></div>
+          </div>
+        </div>
+        <div class="auth-err" id="err-phone"></div>
+        <button class="auth-btn" id="btn-phone" onclick="stepPhone()">Continuer <i class="fas fa-arrow-right"></i></button>
+        <div class="auth-credit">
+          <div class="auth-credit-av">AS</div>
+          <div>
+            <div class="auth-credit-name">Anony'x Dev</div>
+            <div class="auth-credit-sub">Bobo-Dioulasso 🇧🇫</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: PROFILE TYPE -->
+      <div class="step" id="step-profile">
+        <div class="step-title">Votre profil</div>
+        <div class="step-sub">Choisissez ce qui vous décrit le mieux pour personnaliser votre expérience.</div>
+        <div class="pg">
+          <div class="pg-opt sel" data-profile="particulier" onclick="selectProfile('particulier')">
+            <div class="pg-icon">👤</div><div class="pg-lbl">Particulier</div><div class="pg-desc">Gestion personnelle</div>
+          </div>
+          <div class="pg-opt" data-profile="famille" onclick="selectProfile('famille')">
+            <div class="pg-icon">👨‍👩‍👧</div><div class="pg-lbl">Famille</div><div class="pg-desc">Budget familial</div>
+          </div>
+          <div class="pg-opt" data-profile="commercant" onclick="selectProfile('commercant')">
+            <div class="pg-icon">🏪</div><div class="pg-lbl">Commerçant</div><div class="pg-desc">Boutique, vente</div>
+          </div>
+          <div class="pg-opt" data-profile="entreprise" onclick="selectProfile('entreprise')">
+            <div class="pg-icon">🏢</div><div class="pg-lbl">Entreprise</div><div class="pg-desc">Structure pro</div>
+          </div>
+          <div class="pg-opt" data-profile="etudiant" onclick="selectProfile('etudiant')">
+            <div class="pg-icon">🎓</div><div class="pg-lbl">Étudiant</div><div class="pg-desc">Bourse, petit budget</div>
+          </div>
+        </div>
+        <div class="auth-err" id="err-profile"></div>
+        <button class="auth-btn" onclick="stepProfile()">Continuer <i class="fas fa-arrow-right"></i></button>
+      </div>
+
+      <!-- STEP 4: PROFILE DETAIL (dynamic) -->
+      <div class="step" id="step-detail">
+        <div class="step-title" id="detail-title">Votre situation</div>
+        <div class="step-sub" id="detail-sub">Ces infos aident KashBot à mieux vous conseiller.</div>
+        <div id="detail-fields"></div>
+        <button class="auth-btn" onclick="stepDetail(false)">Continuer <i class="fas fa-arrow-right"></i></button>
+        <button class="auth-skip" onclick="stepDetail(true)">Passer cette étape →</button>
+      </div>
+
+      <!-- STEP 5: NAME -->
+      <div class="step" id="step-name">
+        <div class="step-title">Comment vous appelez-vous ?</div>
+        <div class="step-sub">Votre prénom sera utilisé pour vous saluer dans l'app.</div>
+        <div class="auth-inp-wrap">
+          <span class="auth-inp-icon"><i class="fas fa-user"></i></span>
+          <input class="auth-inp" id="auth-name" placeholder="Votre prénom" maxlength="30">
+        </div>
+        <div class="auth-err" id="err-name"></div>
+        <button class="auth-btn" onclick="stepName()">Continuer <i class="fas fa-arrow-right"></i></button>
+      </div>
+
+      <!-- STEP 6: PIN CREATE -->
+      <div class="step" id="step-pin-create">
+        <div class="step-title">Créez votre code PIN</div>
+        <div class="step-sub">4 chiffres pour protéger votre compte. Ne le partagez avec personne.</div>
+        <div class="pin-dots" id="dots-create">
+          <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
+        </div>
+        <div class="pin-kp">
+          <button class="pkey" onclick="pinPress('create',1)">1</button>
+          <button class="pkey" onclick="pinPress('create',2)">2</button>
+          <button class="pkey" onclick="pinPress('create',3)">3</button>
+          <button class="pkey" onclick="pinPress('create',4)">4</button>
+          <button class="pkey" onclick="pinPress('create',5)">5</button>
+          <button class="pkey" onclick="pinPress('create',6)">6</button>
+          <button class="pkey" onclick="pinPress('create',7)">7</button>
+          <button class="pkey" onclick="pinPress('create',8)">8</button>
+          <button class="pkey" onclick="pinPress('create',9)">9</button>
+          <div class="pkey empty"></div>
+          <button class="pkey" onclick="pinPress('create',0)">0</button>
+          <button class="pkey del" onclick="pinDelete('create')"><i class="fas fa-delete-left"></i></button>
+        </div>
+      </div>
+
+      <!-- STEP 7: PIN CONFIRM -->
+      <div class="step" id="step-pin-confirm">
+        <div class="step-title">Confirmez votre PIN</div>
+        <div class="step-sub">Saisissez à nouveau votre code pour confirmer.</div>
+        <div class="pin-dots" id="dots-confirm">
+          <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
+        </div>
+        <div class="auth-err" id="err-confirm"></div>
+        <div class="pin-kp">
+          <button class="pkey" onclick="pinPress('confirm',1)">1</button>
+          <button class="pkey" onclick="pinPress('confirm',2)">2</button>
+          <button class="pkey" onclick="pinPress('confirm',3)">3</button>
+          <button class="pkey" onclick="pinPress('confirm',4)">4</button>
+          <button class="pkey" onclick="pinPress('confirm',5)">5</button>
+          <button class="pkey" onclick="pinPress('confirm',6)">6</button>
+          <button class="pkey" onclick="pinPress('confirm',7)">7</button>
+          <button class="pkey" onclick="pinPress('confirm',8)">8</button>
+          <button class="pkey" onclick="pinPress('confirm',9)">9</button>
+          <div class="pkey empty"></div>
+          <button class="pkey" onclick="pinPress('confirm',0)">0</button>
+          <button class="pkey del" onclick="pinDelete('confirm')"><i class="fas fa-delete-left"></i></button>
+        </div>
+      </div>
+
+      <!-- STEP LOGIN -->
+      <div class="step" id="step-login">
+        <div class="step-title" id="login-greeting">Bon retour 👋</div>
+        <div class="step-sub">Entrez votre code PIN pour accéder à votre compte.</div>
+        <div class="pin-dots" id="dots-login">
+          <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
+        </div>
+        <div class="auth-err" id="err-login"></div>
+        <div class="pin-kp">
+          <button class="pkey" onclick="pinPress('login',1)">1</button>
+          <button class="pkey" onclick="pinPress('login',2)">2</button>
+          <button class="pkey" onclick="pinPress('login',3)">3</button>
+          <button class="pkey" onclick="pinPress('login',4)">4</button>
+          <button class="pkey" onclick="pinPress('login',5)">5</button>
+          <button class="pkey" onclick="pinPress('login',6)">6</button>
+          <button class="pkey" onclick="pinPress('login',7)">7</button>
+          <button class="pkey" onclick="pinPress('login',8)">8</button>
+          <button class="pkey" onclick="pinPress('login',9)">9</button>
+          <div class="pkey empty"></div>
+          <button class="pkey" onclick="pinPress('login',0)">0</button>
+          <button class="pkey del" onclick="pinDelete('login')"><i class="fas fa-delete-left"></i></button>
+        </div>
+        <a href="#" class="auth-link" onclick="event.preventDefault();doReset()"><i class="fas fa-trash"></i> Ce n'est pas moi / Réinitialiser</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+<!-- APP -->
+<div id="app" style="display:none;">
+  <div id="toasts"></div>
+  <div id="sync-banner" style="display:none;position:fixed;top:0;left:0;right:0;z-index:600;padding:10px 16px;background:linear-gradient(90deg,#c9a000,#f5c842);color:#1a0f00;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;">
+    <i class="fas fa-cloud-arrow-up"></i>
+    <span id="sync-banner-txt">Synchronisez vos données pour ne pas les perdre.</span>
+    <button onclick="doFirstSync()" style="background:#1a0f00;color:#f5c842;border:none;border-radius:20px;padding:5px 14px;font-size:11px;font-weight:800;cursor:pointer;">Synchroniser</button>
+    <button onclick="dismissSyncBanner()" style="background:none;border:none;color:#1a0f00;cursor:pointer;font-size:14px;padding:2px 6px;">×</button>
+  </div>
+  <div class="sync-badge" id="sync-badge"><div class="sync-dot" id="sync-dot"></div><span id="sync-txt"></span></div>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar">
+    <div class="sb-head">
+      <div class="sb-logo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZzEiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMDBiODdkIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzAwZTVhMCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyMiIgZmlsbD0idXJsKCNnMSkiLz4KICA8Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSIzMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJyZ2JhKDAsMjYsMTUsMC4yNSkiIHN0cm9rZS13aWR0aD0iMiIvPgogIDx0ZXh0IHg9IjUwIiB5PSI2NCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI0NCIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0iIzAwMWEwZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+SzwvdGV4dD4KPC9zdmc+Cg==" alt="Kashham" style="width:100%;height:100%;object-fit:cover;border-radius:11px;"></div>
+      <div><div class="sb-brand">Kash<em>ham</em></div></div>
+    </div>
+    <div class="sb-nav" id="sb-nav"></div>
+    <div class="sb-foot">
+      <div class="sb-user" onclick="showPage('parametres')">
+        <div class="uav" id="sb-av"><span id="sb-av-init">K</span></div>
+        <div class="sb-uinfo"><div class="uname" id="sb-uname">—</div><div class="urole" id="sb-urole">—</div></div>
+        <i class="fas fa-gear" style="font-size:12px;color:var(--text3);"></i>
+      </div>
+      <div class="sb-logout" onclick="doLogout()"><i class="fas fa-right-from-bracket"></i> Déconnexion</div>
+    </div>
+  </div>
+  <div class="sb-overlay" id="sb-ov" onclick="closeSidebar()"></div>
+
+  <!-- MOBILE HEADER -->
+  <div class="mob-header">
+    <div class="mob-left">
+      <button class="menu-btn" onclick="openSidebar()"><i class="fas fa-bars"></i></button>
+      <div class="mob-logo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZzEiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMDBiODdkIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzAwZTVhMCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIyMiIgZmlsbD0idXJsKCNnMSkiLz4KICA8Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSIzMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJyZ2JhKDAsMjYsMTUsMC4yNSkiIHN0cm9rZS13aWR0aD0iMiIvPgogIDx0ZXh0IHg9IjUwIiB5PSI2NCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI0NCIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0iIzAwMWEwZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+SzwvdGV4dD4KPC9zdmc+Cg==" alt="Kashham" style="width:100%;height:100%;object-fit:cover;border-radius:8px;"></div>
+      <span class="mob-brand">Kash<em>ham</em></span>
+    </div>
+    <div class="mob-av" id="mob-av" onclick="showPage('parametres')"><span id="mob-av-init">K</span></div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <div class="bottom-nav"><div class="bn-inner" id="bn-inner"></div></div>
+
+  <!-- FAB -->
+  <div class="fab"><button class="fab-btn" onclick="openModal('modal-qa')"><i class="fas fa-plus"></i></button></div>
+
+  <!-- VOICE FAB -->
+  <div id="voice-fab-wrap">
+    <button id="voice-fab" onclick="toggleVoice()" title="Vocal"><i class="fas fa-volume-xmark" id="voice-icon"></i></button>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- DASHBOARD -->
+    <div class="page active" id="page-dashboard">
+      <div class="pg-head">
+        <div class="pg-head-row">
+          <div><div class="pg-title">Bonjour <span id="dash-name">—</span> 👋</div><div class="pg-sub" id="dash-date"></div></div>
+        </div>
+      </div>
+      <div class="balance-hero mb16">
+        <div class="bhi">
+          <div class="bal-lbl"><div class="bal-dot"></div>Solde disponible</div>
+          <div class="bal-amt"><span class="cur" id="bal-cur">FCFA</span><span id="bal-amt">0</span></div>
+          <div class="bal-chips">
+            <div class="bal-chip"><div class="chip-dot inc"></div><span class="chip-lbl">Revenus</span><span class="chip-val" id="chip-inc">0</span></div>
+            <div class="bal-chip"><div class="chip-dot exp"></div><span class="chip-lbl">Dépenses</span><span class="chip-val" id="chip-exp">0</span></div>
+          </div>
+        </div>
+      </div>
+      <div id="dash-alerts" class="mb16"></div>
+      <div class="stats-grid mb16" id="dash-stats"></div>
+      <div class="sec-head"><span class="sec-title">Actions rapides</span></div>
+      <div class="quick-actions mb20" id="dash-quick"></div>
+      <div class="sec-head"><span class="sec-title">Transactions récentes</span><button class="sec-link" onclick="showPage('history')">Voir tout</button></div>
+      <div id="dash-txns"></div>
+      <div class="two-col mt16">
+        <div>
+          <div class="sec-head mb8"><span class="sec-title">Taux d'épargne</span></div>
+          <div class="card">
+            <div class="jb mb8"><span class="f12 cm">Ce mois</span><span class="f14 fw8 ca" id="savings-rate">0%</span></div>
+            <div class="prog-wrap"><div class="prog-bar" id="savings-bar" style="width:0%"></div></div>
+            <canvas id="week-chart" height="90" style="margin-top:14px;"></canvas>
+          </div>
+        </div>
+        <div>
+          <div class="sec-head mb8"><span class="sec-title">Objectifs</span></div>
+          <div id="dash-goals"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INCOME -->
+    <div class="page" id="page-income">
+      <div class="pg-head"><div class="pg-title">Ajouter un revenu</div><div class="pg-sub">Enregistrez une entrée d'argent</div></div>
+      <div class="form-card">
+        <div class="fg">
+          <label class="flbl">Montant (FCFA)</label>
+          <div class="amt-wrap"><span class="amt-cur">FCFA</span><input class="fi amt-inp" id="inc-amount" type="number" inputmode="decimal" placeholder="0" min="1"></div>
+        </div>
+        <div class="fg"><label class="flbl">Source</label><input class="fi" id="inc-source" placeholder="Ex: Salaire, Vente, Famille…"></div>
+        <div class="frow">
+          <div class="fg fl1"><label class="flbl">Catégorie</label>
+            <select class="fs" id="inc-cat">
+              <option>Salaire</option><option>Commerce</option><option>Freelance</option><option>Famille</option>
+              <option>Orange Money</option><option>Moov Money</option><option>Tontine</option><option>Investissement</option>
+              <option>Remboursement</option><option>Bourse</option><option>Informel</option><option>Autre</option>
+            </select>
+          </div>
+          <div class="fg fl1"><label class="flbl">Date</label><input class="fi" id="inc-date" type="date"></div>
+        </div>
+        <div class="fg"><label class="flbl">Note (optionnel)</label><textarea class="fta" id="inc-note" placeholder="Note…" rows="2"></textarea></div>
+        <div class="f-acts">
+          <button class="btn btn-g" onclick="showPage('dashboard')"><i class="fas fa-xmark"></i></button>
+          <button class="btn btn-p btn-block btn-lg" onclick="addIncome()"><i class="fas fa-circle-plus"></i> Enregistrer le revenu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXPENSE -->
+    <div class="page" id="page-expense">
+      <div class="pg-head"><div class="pg-title">Ajouter une dépense</div><div class="pg-sub">Enregistrez une sortie d'argent</div></div>
+      <div class="form-card">
+        <div class="fg">
+          <label class="flbl">Montant (FCFA)</label>
+          <div class="amt-wrap"><span class="amt-cur">FCFA</span><input class="fi amt-inp" id="exp-amount" type="number" inputmode="decimal" placeholder="0" min="1"></div>
+        </div>
+        <div class="fg"><label class="flbl">Description</label><input class="fi" id="exp-desc" placeholder="Ex: Courses, Transport…"></div>
+        <div class="frow">
+          <div class="fg fl1"><label class="flbl">Catégorie</label>
+            <select class="fs" id="exp-cat">
+              <option>Nourriture</option><option>Transport</option><option>Santé</option><option>Communication</option>
+              <option>SONABEL</option><option>ONEA</option><option>Carburant</option><option>Logement</option>
+              <option>Cérémonie</option><option>Tontine versée</option><option>Éducation</option><option>Vêtements</option>
+              <option>Réparation</option><option>Don religieux</option><option>Envoi Mobile Money</option><option>Épargne</option><option>Autre</option>
+            </select>
+          </div>
+          <div class="fg fl1"><label class="flbl">Date</label><input class="fi" id="exp-date" type="date"></div>
+        </div>
+        <div class="fg"><label class="flbl">Note (optionnel)</label><textarea class="fta" id="exp-note" placeholder="Note…" rows="2"></textarea></div>
+        <div class="f-acts">
+          <button class="btn btn-g" onclick="showPage('dashboard')"><i class="fas fa-xmark"></i></button>
+          <button class="btn btn-d btn-block btn-lg" onclick="addExpense()"><i class="fas fa-circle-minus"></i> Enregistrer la dépense</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- HISTORY -->
+    <div class="page" id="page-history">
+      <div class="pg-head">
+        <div class="pg-head-row">
+          <div><div class="pg-title">Historique</div><div class="pg-sub" id="hist-totals">—</div></div>
+          <button class="btn btn-g btn-sm" onclick="exportCSV()"><i class="fas fa-download"></i> CSV</button>
+        </div>
+      </div>
+      <div class="search-bar"><i class="fas fa-magnifying-glass"></i><input class="search-inp" id="search-inp" placeholder="Rechercher…" oninput="renderHistory()"></div>
+      <div class="filter-bar">
+        <div class="fchip active" onclick="setFilter('all',this)">Tous</div>
+        <div class="fchip" onclick="setFilter('revenu',this)">Revenus</div>
+        <div class="fchip" onclick="setFilter('depense',this)">Dépenses</div>
+        <select class="fsel" id="hist-month" onchange="renderHistory()"><option value="">Tous les mois</option></select>
+      </div>
+      <div id="hist-list"></div>
+    </div>
+
+    <!-- BILAN -->
+    <div class="page" id="page-bilan">
+      <div class="pg-head"><div class="pg-title">Bilan financier</div><div class="pg-sub">Analyse globale de votre situation</div></div>
+      <div class="stats-grid s3 mb16" id="bilan-stats"></div>
+      <div class="two-col mb16">
+        <div class="card">
+          <div class="sec-title mb12">Répartition dépenses</div>
+          <canvas id="donut-chart" height="180"></canvas>
+        </div>
+        <div class="card">
+          <div class="sec-title mb12">Évolution 6 mois</div>
+          <canvas id="monthly-chart" height="180"></canvas>
+        </div>
+      </div>
+      <div class="card mb16">
+        <div class="sec-title mb12">Top catégories</div>
+        <div id="bilan-cats"></div>
+      </div>
+      <div class="card">
+        <div class="sec-title mb12">Comparaison mois précédent</div>
+        <div id="bilan-compare"></div>
+      </div>
+    </div>
+
+    <!-- PLANNING -->
+    <div class="page" id="page-planning">
+      <div class="pg-head"><div class="pg-title">Planification</div><div class="pg-sub">Budgets et rappels de paiement</div></div>
+      <div class="card mb16">
+        <div class="jb mb4"><span class="sec-title">Projection fin de mois</span></div>
+        <div class="proj-val ca" id="proj-val">0 FCFA</div>
+        <div class="f11 cm mt8" id="proj-sub"></div>
+      </div>
+      <div class="two-col">
+        <div>
+          <div class="sec-head"><span class="sec-title">Budgets</span><button class="sec-link" onclick="openModal('modal-budget')"><i class="fas fa-plus"></i></button></div>
+          <div id="budgets-list"></div>
+        </div>
+        <div>
+          <div class="sec-head"><span class="sec-title">Rappels</span><button class="sec-link" onclick="openModal('modal-reminder')"><i class="fas fa-plus"></i></button></div>
+          <div id="reminders-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GOALS -->
+    <div class="page" id="page-goals">
+      <div class="pg-head">
+        <div class="pg-head-row">
+          <div><div class="pg-title">Objectifs</div><div class="pg-sub">Suivez votre progression vers vos rêves</div></div>
+          <button class="btn btn-p btn-sm" onclick="openModal('modal-goal')"><i class="fas fa-plus"></i> Nouvel objectif</button>
+        </div>
+      </div>
+      <div id="goals-list"></div>
+    </div>
+
+    <!-- TONTINES -->
+    <div class="page" id="page-tontines">
+      <div id="ton-list-view">
+        <div class="pg-head">
+          <div class="pg-head-row">
+            <div><div class="pg-title">Tontines</div><div class="pg-sub">Gestion collective</div></div>
+            <button class="btn btn-p btn-sm" onclick="openModal('modal-new-ton')"><i class="fas fa-plus"></i> Nouvelle</button>
+          </div>
+        </div>
+        <div id="tontines-list"></div>
+      </div>
+      <div id="ton-detail-view" style="display:none;">
+        <div class="sh-dh">
+          <div class="sh-back" onclick="backToTontines()"><i class="fas fa-arrow-left"></i></div>
+          <div><div class="sh-dname" id="ton-dname">—</div><div class="sh-dsub" id="ton-dsub">—</div></div>
+        </div>
+        <div class="stats-grid s3 mb16">
+          <div class="stat-card"><div class="s-icon si-p"><i class="fas fa-users"></i></div><div class="s-lbl">Membres</div><div class="s-val" id="ton-smem">0</div></div>
+          <div class="stat-card"><div class="s-icon si-gold"><i class="fas fa-coins"></i></div><div class="s-lbl">Cagnotte</div><div class="s-val" id="ton-scag">0</div></div>
+          <div class="stat-card"><div class="s-icon si-b"><i class="fas fa-rotate"></i></div><div class="s-lbl">Tour</div><div class="s-val" id="ton-stour">—</div></div>
+        </div>
+        <div class="sh-dacts mb16">
+          <button class="btn btn-p btn-sm" onclick="openModal('modal-ton-member')"><i class="fas fa-user-plus"></i> Membre</button>
+          <button class="btn btn-gold btn-sm" onclick="markTonTourPaid()"><i class="fas fa-check"></i> Marquer tour payé</button>
+          <button class="btn btn-g btn-sm" onclick="openModal('modal-ton-vers')"><i class="fas fa-coins"></i> Versement</button>
+        </div>
+        <div class="two-col">
+          <div>
+            <div class="sec-head mb8"><span class="sec-title">Membres</span></div>
+            <div id="ton-members"></div>
+          </div>
+          <div>
+            <div class="sec-head mb8"><span class="sec-title">Tours</span></div>
+            <div id="ton-tours"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOUTIQUES -->
+    <div class="page" id="page-boutiques">
+      <div id="shops-list-view">
+        <div class="pg-head">
+          <div class="pg-head-row">
+            <div><div class="pg-title">Boutiques</div><div class="pg-sub">Touchez une boutique pour la gérer</div></div>
+            <button class="btn btn-p btn-sm" onclick="openModal('modal-new-shop')"><i class="fas fa-plus"></i> Boutique</button>
+          </div>
+        </div>
+        <div class="shops-grid" id="shops-grid"></div>
+      </div>
+    </div>
+
+    <!-- ASSISTANT -->
+    <div class="page" id="page-assistant">
+      <div class="pg-head"><div class="pg-title">KashBot <span style="font-size:12px;font-weight:500;" id="bot-status"></span></div><div class="pg-sub">Votre conseiller financier intelligent</div></div>
+      <div class="card ai-card mb16">
+        <div class="ai-head">
+          <div class="ai-av"><i class="fas fa-robot"></i></div>
+          <div><div class="f13 fw7">KashBot IA</div><div class="f11 ca" id="bot-online">● Prêt</div></div>
+          <button class="btn btn-g btn-sm" style="margin-left:auto;" onclick="clearAiChat()"><i class="fas fa-broom"></i></button>
+        </div>
+        <div class="ai-suggs" id="ai-suggs"></div>
+        <div class="ai-chat" id="ai-chat">
+          <div class="ai-msg">
+            <div class="ai-mav bot"><i class="fas fa-robot"></i></div>
+            <div class="ai-bubble">Bonjour ! Je suis KashBot, votre assistant financier. Je connais votre solde, vos dépenses et vos objectifs. Comment puis-je vous aider ? 😊</div>
+          </div>
+        </div>
+        <div class="ai-inp-row">
+          <input class="ai-inp" id="ai-inp" placeholder="Posez votre question…" onkeydown="if(event.key==='Enter')sendAiMsg()">
+          <button class="ai-send" id="ai-send" onclick="sendAiMsg()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="jb mb12"><span class="sec-title">Alertes intelligentes</span></div>
+        <div id="ai-alerts"></div>
+        <button class="btn btn-g btn-sm btn-block mt12" onclick="loadInsights()"><i class="fas fa-lightbulb"></i> Générer des insights</button>
+        <div id="ai-insights" class="mt12"></div>
+      </div>
+    </div>
+
+    <!-- PARAMETRES -->
+    <div class="page" id="page-parametres">
+      <div class="pg-head"><div class="pg-title">Paramètres</div></div>
+      <div class="stg-grid">
+        <div class="card stg-sec">
+          <div class="stg-sec-title"><i class="fas fa-user"></i> Profil</div>
+          <div class="stg-av-wrap">
+            <div class="stg-av" onclick="document.getElementById('av-input').click()">
+              <span class="stg-av-init" id="stg-av-init">K</span>
+              <div class="stg-av-ov"><i class="fas fa-camera"></i></div>
+            </div>
+            <input type="file" id="av-input" accept="image/*" style="display:none;" onchange="uploadAvatar(this)">
+          </div>
+          <div style="text-align:center;margin-bottom:14px;">
+            <span class="tag tag-b" id="stg-profile-badge" style="font-size:11px;padding:5px 14px;">—</span>
+          </div>
+          <div class="fg mb8"><label class="flbl">Prénom</label><input class="fi" id="stg-name" placeholder="Votre prénom"></div>
+          <div class="fg mb8"><label class="flbl">Devise</label>
+            <select class="fs" id="stg-cur"><option value="FCFA">FCFA</option><option value="GNF">GNF</option><option value="XOF">XOF</option></select>
+          </div>
+          <div class="fg mb16"><label class="flbl">Profil</label>
+            <select class="fs" id="stg-profile">
+              <option value="particulier">Particulier</option><option value="famille">Famille</option>
+              <option value="commercant">Commerçant</option><option value="entreprise">Entreprise</option><option value="etudiant">Étudiant</option>
+            </select>
+          </div>
+          <button class="btn btn-p btn-block btn-sm" onclick="saveSettings()"><i class="fas fa-floppy-disk"></i> Sauvegarder</button>
+        </div>
+        <div class="card stg-sec">
+          <div class="stg-sec-title"><i class="fas fa-palette"></i> Apparence</div>
+          <label class="flbl mb8">Thème</label>
+          <div class="theme-sel mb16">
+            <div class="theme-opt active" data-theme="dark" onclick="setTheme('dark')">
+              <div class="theme-prev dark-prev"></div><span>Sombre</span>
+            </div>
+            <div class="theme-opt" data-theme="light" onclick="setTheme('light')">
+              <div class="theme-prev light-prev"></div><span>Clair</span>
+            </div>
+          </div>
+          <label class="flbl mb8">Couleur d'accent</label>
+          <div class="accent-picker mb16">
+            <div class="acc-opt active" data-accent="green" style="background:#00e5a0;" onclick="setAccent('green')"></div>
+            <div class="acc-opt" data-accent="blue" style="background:#5b8def;" onclick="setAccent('blue')"></div>
+            <div class="acc-opt" data-accent="gold" style="background:#f5c842;" onclick="setAccent('gold')"></div>
+            <div class="acc-opt" data-accent="purple" style="background:#9d7cfc;" onclick="setAccent('purple')"></div>
+            <div class="acc-opt" data-accent="orange" style="background:#ff8c42;" onclick="setAccent('orange')"></div>
+          </div>
+        </div>
+        <div class="card stg-sec">
+          <div class="stg-sec-title"><i class="fas fa-robot"></i> OpenAI / KashBot</div>
+          <div class="oai-wrap mb8">
+            <input class="oai-inp" id="stg-oai" type="password" placeholder="sk-…">
+            <button class="oai-eye" onclick="toggleOaiKey()"><i class="fas fa-eye" id="oai-eye-icon"></i></button>
+            <button class="oai-test" onclick="testOaiKey()">Test</button>
+          </div>
+          <div class="oai-status"><div class="oai-dot unk" id="oai-dot"></div><span class="f11 cm" id="oai-txt">Non configurée</span></div>
+          <button class="btn btn-p btn-block btn-sm mt12" onclick="saveOaiKey()"><i class="fas fa-floppy-disk"></i> Sauvegarder la clé</button>
+        </div>
+        <div class="card stg-sec">
+          <div class="stg-sec-title"><i class="fas fa-shield-halved"></i> Sécurité</div>
+          <div class="fg mb8"><label class="flbl">Nouveau PIN</label><input class="fi" id="new-pin" type="password" placeholder="4 chiffres" maxlength="4" inputmode="numeric"></div>
+          <div class="fg mb12"><label class="flbl">Confirmer PIN</label><input class="fi" id="conf-pin" type="password" placeholder="4 chiffres" maxlength="4" inputmode="numeric"></div>
+          <button class="btn btn-g btn-block btn-sm" onclick="changePIN()"><i class="fas fa-lock"></i> Changer le PIN</button>
+        </div>
+        <div class="card stg-sec">
+          <div class="stg-sec-title"><i class="fas fa-cloud"></i> Sauvegarde cloud</div>
+          <div class="stg-row"><span>Statut</span><span class="fw7" id="stg-sync-status">📴 Jamais synchronisé</span></div>
+          <div class="stg-row"><span>Dernière sync</span><span class="f11 cm" id="stg-last-sync">—</span></div>
+          <div class="stg-row"><span>En attente</span><span class="f11 cm" id="stg-pending-count">0 changement</span></div>
+          <button class="btn btn-p btn-block btn-sm mt12" onclick="doManualSync()"><i class="fas fa-cloud-arrow-up"></i> Synchroniser maintenant</button>
+          <div class="f10 cf mt8">Vos données sont d'abord sauvegardées sur cet appareil. Synchronisez régulièrement pour les protéger en cas de changement de téléphone.</div>
+        </div>
+        <div class="card stg-sec">
+          <div class="stg-sec-title"><i class="fas fa-universal-access"></i> Accessibilité</div>
+          <div class="stg-row">
+            <div><div class="f12 fw7" id="voice-label">Vocal OFF</div><div class="f11 cf">Lecture vocale des actions</div></div>
+            <button class="btn btn-g btn-sm" onclick="toggleVoice()"><i id="voice-icon2" class="fas fa-volume-xmark"></i> <span id="voice-btn-lbl">Activer</span></button>
+          </div>
+          <div id="voice-panel" style="display:none;" class="mt12">
+            <label class="flbl">Vitesse</label>
+            <input type="range" id="voice-rate" min="0.5" max="2" step="0.1" value="1.0" onchange="setVoiceRate(this.value)" style="width:100%;accent-color:var(--accent);">
+          </div>
+          <div class="stg-row mt8">
+            <div><div class="f12 fw7">Bouton vocal flottant</div><div class="f11 cf">Affiche le bouton vocal à l'écran</div></div>
+            <button class="btn btn-g btn-sm" id="voice-fab-toggle-btn" onclick="toggleVoiceFabVisible()"><i class="fas fa-eye" id="voice-fab-toggle-icon"></i></button>
+          </div>
+          <div class="stg-row">
+            <div><div class="f12 fw7">Bouton ajout rapide flottant</div><div class="f11 cf">Affiche le bouton + à l'écran</div></div>
+            <button class="btn btn-g btn-sm" id="fab-toggle-btn" onclick="toggleFabVisible()"><i class="fas fa-eye" id="fab-toggle-icon"></i></button>
+          </div>
+        </div>
+        <div class="card stg-sec">
+          <div class="stg-sec-title"><i class="fas fa-database"></i> Données</div>
+          <div class="stg-row"><span>Transactions</span><span class="fw7" id="stg-cnt-txn">0</span></div>
+          <div class="stg-row"><span>Boutiques</span><span class="fw7" id="stg-cnt-shop">0</span></div>
+          <div class="stg-row"><span>Objectifs</span><span class="fw7" id="stg-cnt-goal">0</span></div>
+          <button class="btn btn-g btn-block btn-sm mt12" onclick="exportJSON()"><i class="fas fa-download"></i> Exporter JSON</button>
+          <button class="btn btn-d btn-block btn-sm mt8" onclick="confirmReset()"><i class="fas fa-trash"></i> Réinitialiser</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<!-- MODALS -->
+<!-- Quick Add -->
+<div class="modal-ov" id="modal-qa"><div class="modal">
+  <div class="mhead"><span class="mtitle">Ajout rapide</span><button class="mclose" onclick="closeModal('modal-qa')">×</button></div>
+  <div class="qa-grid">
+    <button class="qa-btn qa-inc" onclick="closeModal('modal-qa');showPage('income')"><i class="fas fa-circle-plus"></i> Revenu</button>
+    <button class="qa-btn qa-exp" onclick="closeModal('modal-qa');showPage('expense')"><i class="fas fa-circle-minus"></i> Dépense</button>
+    <button class="qa-btn qa-goal" onclick="closeModal('modal-qa');openModal('modal-goal')"><i class="fas fa-bullseye"></i> Objectif</button>
+    <button class="qa-btn qa-ton" onclick="closeModal('modal-qa');openModal('modal-new-ton')"><i class="fas fa-people-group"></i> Tontine</button>
+    <button class="qa-btn qa-shop" onclick="closeModal('modal-qa');openModal('modal-new-shop')"><i class="fas fa-store"></i> Boutique</button>
+    <button class="qa-btn qa-shop" onclick="closeModal('modal-qa');openModal('modal-vente')"><i class="fas fa-cart-shopping"></i> Vente</button>
+  </div>
+</div></div>
+
+<!-- Confirm -->
+<div class="modal-ov" id="modal-confirm"><div class="modal">
+  <div class="mhead"><span class="mtitle">Confirmation</span><button class="mclose" onclick="closeModal('modal-confirm')">×</button></div>
+  <p class="conf-txt" id="conf-txt">Êtes-vous sûr ?</p>
+  <div class="mfoot"><button class="btn btn-g" onclick="closeModal('modal-confirm')">Annuler</button><button class="btn btn-d" id="conf-btn">Confirmer</button></div>
+</div></div>
+
+<!-- Edit Transaction -->
+<div class="modal-ov" id="modal-edit-txn"><div class="modal">
+  <div class="mhead"><span class="mtitle">Modifier la transaction</span><button class="mclose" onclick="closeModal('modal-edit-txn')">×</button></div>
+  <input type="hidden" id="edit-txn-id">
+  <div class="fg"><label class="flbl">Montant</label><input class="fi" id="edit-txn-amt" type="number" inputmode="decimal"></div>
+  <div class="fg"><label class="flbl">Source / Description</label><input class="fi" id="edit-txn-desc"></div>
+  <div class="fg"><label class="flbl">Date</label><input class="fi" id="edit-txn-date" type="date"></div>
+  <div class="mfoot"><button class="btn btn-g" onclick="closeModal('modal-edit-txn')">Annuler</button><button class="btn btn-p" onclick="saveEditTxn()"><i class="fas fa-floppy-disk"></i> Sauvegarder</button></div>
+</div></div>
+
+<!-- Goal -->
+<div class="modal-ov" id="modal-goal"><div class="modal">
+  <div class="mhead"><span class="mtitle" id="goal-modal-title">Nouvel objectif</span><button class="mclose" onclick="closeModal('modal-goal')">×</button></div>
+  <input type="hidden" id="goal-edit-id">
+  <div class="fg"><label class="flbl">Nom de l'objectif</label><input class="fi" id="goal-name" placeholder="Ex: Nouveau téléphone…"></div>
+  <div class="frow">
+    <div class="fg fl1"><label class="flbl">Montant cible (FCFA)</label><input class="fi" id="goal-target" type="number" inputmode="decimal" placeholder="150000"></div>
+    <div class="fg fl1"><label class="flbl">Déjà épargné</label><input class="fi" id="goal-current" type="number" inputmode="decimal" placeholder="0"></div>
+  </div>
+  <div class="fg"><label class="flbl">Date limite (optionnel)</label><input class="fi" id="goal-deadline" type="date"></div>
+  <div class="fg"><label class="flbl">Emoji</label>
+    <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:4px;">
+      <button class="pkey" style="min-height:38px;min-width:42px;font-size:18px;" onclick="setGoalEmoji(this,'🎯')">🎯</button>
+      <button class="pkey" style="min-height:38px;min-width:42px;font-size:18px;" onclick="setGoalEmoji(this,'🏠')">🏠</button>
+      <button class="pkey" style="min-height:38px;min-width:42px;font-size:18px;" onclick="setGoalEmoji(this,'📱')">📱</button>
+      <button class="pkey" style="min-height:38px;min-width:42px;font-size:18px;" onclick="setGoalEmoji(this,'🚗')">🚗</button>
+      <button class="pkey" style="min-height:38px;min-width:42px;font-size:18px;" onclick="setGoalEmoji(this,'🎓')">🎓</button>
+      <button class="pkey" style="min-height:38px;min-width:42px;font-size:18px;" onclick="setGoalEmoji(this,'💍')">💍</button>
+      <button class="pkey" style="min-height:38px;min-width:42px;font-size:18px;" onclick="setGoalEmoji(this,'✈️')">✈️</button>
+      <button class="pkey" style="min-height:38px;min-width:42px;font-size:18px;" onclick="setGoalEmoji(this,'🏦')">🏦</button>
+    </div>
+    <input type="hidden" id="goal-emoji" value="🎯">
+  </div>
+  <div class="mfoot"><button class="btn btn-g" onclick="closeModal('modal-goal')">Annuler</button><button class="btn btn-p" onclick="saveGoal()"><i class="fas fa-check"></i> <span id="goal-btn-lbl">Créer</span></button></div>
+</div></div>
+
+<!-- Goal Add -->
+<div class="modal-ov" id="modal-goal-add"><div class="modal">
+  <div class="mhead"><span class="mtitle" id="goal-add-title">Alimenter</span><button class="mclose" onclick="closeModal('modal-goal-add')">×</button></div>
+  <input type="hidden" id="goal-add-id">
+  <div class="fg"><label class="flbl">Montant à ajouter (FCFA)</label><input class="fi" id="goal-add-amt" type="number" inputmode="decimal" placeholder="5000"></div>
+  <div class="mfoot"><button class="btn btn-g" onclick="closeModal('modal-goal-add')">Annuler</button><button class="btn btn-p" onclick="addToGoal()"><i class="fas fa-plus"></i> Ajouter</button></div>
+</div></div>
+
+<!-- Budget -->
+<div class="modal-ov" id="modal-budget"><div class="modal">
+  <div class="mhead"><span class="mtitle">Définir un budget</span><button class="mclose" onclick="closeModal('modal-budget')">×</button></div>
+  <div class="fg"><label class="flbl">Catégorie</label>
+    <select class="fs" id="budget-cat">
+      <option>Nourriture</option><option>Transport</option><option>Santé</option><option>Communication</option>
+      <option>SONABEL</option><option>ONEA</option><option>Carburant</option><option>Logement</option>
+      <option>Cérémonie</option><option>Éducation</option><option>Vêtements</option><option>Autre</option>
+    </select>
+  </div>
+  <div class="fg"><label class="flbl">Limite mensuelle (FCFA)</label><input class="fi" id="budget-limit" type="number" inputmode="decimal" placeholder="50000"></div>
+  <div class="mfoot"><button class="btn btn-g" onclick="closeModal('modal-budget')">Annuler</button><button class="btn btn-p" onclick="addBudget()"><i class="fas fa-check"></i> Définir</button></div>
+</div></div>
+
+<!-- Reminder -->
+<div class="modal-ov" id="modal-reminder"><div class="modal">
+  <div class="mhead"><span class="mtitle">Ajouter un rappel</span><button class="mclose" onclick="closeModal('modal-reminder')">×</button></div>
+  <div class="fg"><label class="flbl">Libellé</label><input class="fi" id="rem-label" placeholder="Ex: Loyer, SONABEL…"></div>
+  <div class="frow">
+    <div class="fg fl1"><label class="flbl">Montant (FCFA)</label><input class="fi" id="rem-amount" type="number" inputmode="decimal" placeholder="25000"></div>
+    <div class="fg fl1"><label class="flbl">Jour du mois</label><input class="fi" id="rem-day" type="number" inputmode="numeric" placeholder="15" min="1" max="31"></div>
+  </div>
+  <div class="mfoot"><button class="btn btn-g" onclick="closeModal('modal-reminder')">Annuler</button><button class="btn btn-p" onclick="addReminder()"><i class="fas fa-bell"></i> Ajouter</button></div>
+</div></div>
+
+<!-- New Tontine -->
+<div class="modal-ov" id="modal-new-ton"><div class="modal">
+  <div class="mhead"><span class="mtitle">Nouvelle tontine</span><button class="mclose" onclick="closeModal('modal-new-ton')">×</button></div>
+  <div class="fg"><label class="flbl">Nom de la tontine</label><input class="fi" id="ton-name" placeholder="Ex: Tontine quartier…"></div>
+  <div class="frow">
+    <div class="fg fl1"><label class="flbl">Cotisation (FCFA)</label><input class="fi" id="ton-amount" type="number" inputmode="decimal" placeholder="10000"></div>
+    <div class="fg fl1"><label class="flbl">Fréquence</label>
+      <select class="fs" id="ton-freq"><option value="hebdo">Hebdomadaire</option><option value="mensuel" selected>Mensuel</option><option value="autre">Autre</option></select>
+    </div>
+  </div>
+  <div class="fg"><label class="flbl">Date de début</label><input class="fi" id="ton-start" type="date"></div>
+  <div class="fg">
+    <label class="flbl">Membres</label>
+    <div style="display:flex;gap:7px;margin-bottom:8px;">
+      <input class="fi" id="ton-member-inp" placeholder="Nom du membre…" style="flex:1;">
+      <button class="btn btn-g btn-sm" onclick="addTonMember()"><i class="fas fa-plus"></i></button>
+    </div>
+    <div id="ton-members-preview"></div>
+  </div>
+  <div class="mfoot"><button class="btn btn-g" onclick="closeModal('modal-new-ton')">Annuler</button><button class="btn btn-p" onclick="createTontine()"><i class="fas fa-people-group"></i> Créer</button></div>
+</div></div>
+
+<!-- Tontine Add Member -->
+<div class="modal-ov" id="modal-ton-member"><div class="modal">
+  <div class="mhead"><span class="mtitle">Ajouter un membre</span><button class="mclose" onclick="closeModal('modal-ton-member')">×</button></div>
+  <div class="fg"><label class="flbl">Nom du membre</label><input class="fi" id="new-member-name" placeholder="Nom complet…"></div>
+  <div class="mfoot"><button class="btn btn-g" onclick="closeModal('modal-ton-member')">Annuler</button><button class="btn btn-p" onclick="addTonMemberDB()"><i class="fas fa-user-plus"></i> Ajouter</button></div>
+</div></div>
+
+<!-- Tontine Versement -->
+<div class="modal-ov" id="modal-ton-vers"><div class="modal">
+  <div class="mhead"><span class="mtitle">Versement tontine</span><button class="mclose" onclick="closeModal('modal-ton-vers')">×</button></div>
+  <div class="fg"><label class="flbl">Montant versé (FCFA)</label><input class="fi" id="vers-amount" type="number" inputmode="decimal"></div>
+  <div class="fg"><label class="flbl">Note</label><input class="fi" id="vers-note" placeholder="Ex: Cotisation mois X…"></div>
+  <div class="mfoot"><button class="btn btn-g" onclick="closeModal('modal-ton-vers')">Annuler</button><button class="btn btn-p" onclick="saveVersement()"><i class="fas fa-coins"></i> Enregistrer</button></div>
+</div></div>
+
+<!-- New Shop -->
+<div class="modal-ov" id="modal-new-shop"><div class="modal lg">
+  <div class="mhead"><span class="mtitle">Nouvelle boutique</span><button class="mclose" onclick="closeModal('modal-new-shop')">×</button></div>
+  <div class="fg"><label class="flbl">Nom</label><input class="fi" id="shop-name" placeholder="Nom de la boutique…"></div>
+  <div class="fg"><label class="flbl">Description</label><input class="fi" id="shop-desc" placeholder="Type de commerce…"></div>
+  <div class="fg">
+    <label class="flbl">Logo (optionnel)</label>
+    <div class="prod-img-up" id="shop-img-prev" onclick="document.getElementById('shop-img-inp').click()">
+      <i class="fas fa-store"></i><span>Toucher pour ajouter un logo</span>
+    </div>
+    <input type="file" id="shop-img-inp" accept="image/*" style="display:none;" onchange="uploadShopImg(this)">
+    <div style="display:none;" id="shop-uprog-wrap"><div class="uprog-wrap"><div class="uprog-bar"><div class="uprog-fill" id="shop-uprog-fill" style="width:0%"></div></div><span class="uprog-txt" id="shop-uprog-txt">0%</span></div></div>
+  </div>
+  <div class="fg">
+    <label class="flbl">Couleur</label>
+    <div class="col-picker">
+      <div class="col-opt sel" data-color="green" style="background:#00e5a0;" onclick="selShopColor('green')"></div>
+      <div class="col-opt" data-color="blue" style="background:#5b8def;" onclick="selShopColor('blue')"></div>
+      <div class="col-opt" data-color="gold" style="background:#f5c842;" onclick="selShopColor('gold')"></div>
+      <div class="col-opt" data-color="purple" style="background:#9d7cfc;" onclick="selShopColor('purple')"></div>
+      <div class="col-opt" data-color="red" style="background:#ff4d6a;" onclick="selShopColor('red')"></div>
+      <div class="col-opt" data-color="orange" style="background:#ff8c42;" onclick="selShopColor('orange')"></div>
+    </div>
+  </div>
+  <div class="mfoot"><button class="btn btn-g" onclick="closeModal('modal-new-shop')">Annuler</button><button class="btn btn-p" onclick="createShop()"><i class="fas fa-store"></i> Créer</button></div>
+</div></div>
+
+<!-- Product -->
+<div class="modal-ov" id="modal-product"><div class="modal lg">
+  <div class="mhead"><span class="mtitle">Ajouter un produit</span><button class="mclose" onclick="closeModal('modal-product')">×</button></div>
+  <div class="fg"><label class="flbl">Nom du produit</label><input class="fi" id="prod-name" placeholder="Nom…"></div>
+  <div class="frow">
+    <div class="fg fl1"><label class="flbl">Prix vente (FCFA)</label><input class="fi" id="prod-price" type="number" inputmode="decimal" placeholder="1500"></div>
+    <div class="fg fl1"><label class="flbl">Coût (FCFA)</label><input class="fi" id="prod-cost" type="number" inputmode="decimal" placeholder="1000"></div>
+  </div>
+  <div class="frow">
+    <div class="fg fl1"><label class="flbl">Stock initial</label><input class="fi" id="prod-stock" type="number" inputmode="numeric" placeholder="10"></div>
+    <div class="fg fl1"><label class="flbl">Seuil alerte</label><input class="fi" id="prod-threshold" type="number" inputmode="numeric" placeholder="5"></div>
+  </div>
+  <div class="fg">
+    <label class="flbl">Image (optionnel)</label>
+    <div class="prod-img-up" id="prod-img-prev" onclick="document.getElementById('prod-img-inp').click()">
+      <i class="fas fa-image"></i><span>Toucher pour ajouter une image</span>
+    </div>
+    <input type="file" id="prod-img-inp" accept="image/*" style="display:none;" onchange="uploadProdImg(this)">
+    <div style="display:none;" id="prod-uprog-wrap"><div class="uprog-wrap"><div class="uprog-bar"><div class="uprog-fill" id="prod-uprog-fill" style="width:0%"></div></div><span class="uprog-txt" id="prod-uprog-txt">0%</span></div></div>
+  </div>
+  <div class="mfoot"><button class="btn btn-g" onclick="closeModal('modal-product')">Annuler</button><button class="btn btn-p" onclick="addProduct()"><i class="fas fa-plus"></i> Ajouter</button></div>
+</div></div>
+
+<!-- Stock -->
+<div class="modal-ov" id="modal-stock"><div class="modal">
+  <div class="mhead"><span class="mtitle" id="stock-modal-title">Stock</span><button class="mclose" onclick="closeModal('modal-stock')">×</button></div>
+  <input type="hidden" id="stock-prod-id">
+  <div class="fg"><label class="flbl">Opération</label>
+    <select class="fs" id="stock-op"><option value="add">Ajouter</option><option value="remove">Retirer</option><option value="set">Définir</option></select>
+  </div>
+  <div class="fg"><label class="flbl">Quantité</label><input class="fi" id="stock-qty" type="number" inputmode="numeric" placeholder="0"></div>
+  <div class="mfoot"><button class="btn btn-g" onclick="closeModal('modal-stock')">Annuler</button><button class="btn btn-p" onclick="updateStock()"><i class="fas fa-floppy-disk"></i> Mettre à jour</button></div>
+</div></div>
+
+<!-- Vente -->
+<div class="modal-ov" id="modal-vente"><div class="modal lg">
+  <div class="mhead"><span class="mtitle">Enregistrer une vente</span><button class="mclose" onclick="closeModal('modal-vente')">×</button></div>
+  <div class="fg"><label class="flbl">Produit (optionnel)</label>
+    <select class="fs" id="vente-prod" onchange="autoFillVente()"><option value="">— Vente libre —</option></select>
+  </div>
+  <div class="frow">
+    <div class="fg fl1"><label class="flbl">Quantité</label><input class="fi" id="vente-qty" type="number" inputmode="numeric" value="1" min="1" oninput="calcVente()"></div>
+    <div class="fg fl1"><label class="flbl">Prix unitaire (FCFA)</label><input class="fi" id="vente-price" type="number" inputmode="decimal" placeholder="0" oninput="calcVente()"></div>
+  </div>
+  <div class="vente-total jb mb12"><span class="f12 fw7">Total</span><span class="f14 fw8 ca" id="vente-total">0 FCFA</span></div>
+  <div class="frow">
+    <div class="fg fl1"><label class="flbl">Mode paiement</label>
+      <select class="fs" id="vente-pay"><option>Espèces</option><option>Orange Money</option><option>Moov Money</option><option>Virement</option><option>Crédit</option></select>
+    </div>
+    <div class="fg fl1"><label class="flbl">Client (optionnel)</label><input class="fi" id="vente-client" placeholder="Nom client…"></div>
+  </div>
+  <div class="mfoot"><button class="btn btn-g" onclick="closeModal('modal-vente')">Annuler</button><button class="btn btn-gold" onclick="addVente()"><i class="fas fa-cart-shopping"></i> Enregistrer</button></div>
+</div></div>
+
+<!-- Forced Sync Modal (blocking) -->
+<div class="modal-ov" id="modal-force-sync"><div class="modal">
+  <div class="mhead"><span class="mtitle">⚠️ Synchronisation requise</span></div>
+  <p class="conf-txt">Vous utilisez Kashham depuis un moment sans synchroniser. Pour protéger vos données contre une perte (changement de téléphone, désinstallation…), une synchronisation est nécessaire pour continuer.</p>
+  <div class="fg mb16">
+    <label class="flbl">Numéro de téléphone (pour retrouver votre compte)</label>
+    <div class="phone-wrap">
+      <button class="flag-btn" id="fs-flag-btn" onclick="toggleFsCountryDD()">
+        <span id="fs-sel-flag">🇧🇫</span><span id="fs-sel-code">+226</span><i class="fas fa-chevron-down" style="font-size:9px;"></i>
+      </button>
+      <input class="phone-input" id="fs-phone" type="tel" inputmode="numeric" placeholder="70 12 34 56" maxlength="12">
+      <div class="country-dd" id="fs-country-dd" style="display:none;">
+        <input class="country-search" id="fs-country-search" placeholder="Rechercher…" oninput="filterFsCountries()">
+        <div id="fs-country-list"></div>
+      </div>
+    </div>
+  </div>
+  <div class="auth-err" id="force-sync-err"></div>
+  <button class="auth-btn" onclick="doForcedSync()"><i class="fas fa-cloud-arrow-up"></i> Synchroniser maintenant</button>
+  <div class="f10 cf" style="text-align:center;margin-top:10px;">Vos données restent privées et protégées par PIN.</div>
+</div></div>
+
+<script src="voice.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
